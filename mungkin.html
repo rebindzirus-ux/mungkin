@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertanyaan Penting ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body {
+            background-color: #D32F2F; /* Latar luar MERAH */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        /* Kotak tengah: latar PUTIH + garis pinggir HITAM */
+        .kotak {
+            background-color: #FFFFFF;
+            border: 3px solid #000000; /* Garis pinggir hitam */
+            border-radius: 8px;
+            width: 100%;
+            max-width: 550px;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            line-height: 1.4;
+            color: #000000; /* Tulisan hitam */
+            margin-bottom: 50px;
+        }
+        .tombol {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+        button {
+            font-size: 1.4rem;
+            padding: 8px 20px;
+            border: 1px solid #666;
+            border-radius: 3px;
+            background-color: #f0f0f0;
+            cursor: pointer;
+            color: #000000;
+            font-weight: 500;
+        }
+        .sembunyi {
+            display: none;
+        }
+        /* Halaman 2: latar MERAH penuh */
+        #halaman2 {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: #D32F2F;
+        }
+        /* Gaya hati PUTIH */
+        #wadahHati {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .hati {
+            position: absolute;
+            font-size: 2.2rem;
+            color: #FFFFFF !important;
+            animation: jatuh 4s linear forwards;
+        }
+        @keyframes jatuh {
+            0% { transform: translateY(-50px); }
+            100% { transform: translateY(100vh); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Halaman Pertama -->
+    <div id="halaman1" class="kotak">
+        <h1>Sebenernya aku suka kamu ❤️<br>Kamu suka sama aku juga gak?</h1>
+        <div class="tombol">
+            <button onclick="alert('Harus jawab IYA donggg 🥺')">GAK</button>
+            <button onclick="lanjut()">IYA</button>
+        </div>
+    </div>
+
+    <!-- Halaman Kedua: Hati Putih Numpuk di Latar Merah -->
+    <div id="halaman2" class="sembunyi">
+        <div id="wadahHati"></div>
+    </div>
+
+    <script>
+        function lanjut() {
+            document.getElementById('halaman1').classList.add('sembunyi');
+            document.getElementById('halaman2').classList.remove('sembunyi');
+            buatHatiNumpuk();
+        }
+
+        function buatHatiNumpuk() {
+            const wadah = document.getElementById('wadahHati');
+            
+            setInterval(() => {
+                for (let i = 0; i < 6; i++) {
+                    const hati = document.createElement('div');
+                    hati.className = 'hati';
+                    hati.innerHTML = '🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍🤍';
+                    hati.style.left = `${Math.random() * 100}%`;
+                    wadah.appendChild(hati);
+
+                    setTimeout(() => {
+                        hati.style.transition = 'none';
+                        hati.style.transform = `translateY(100vh)`;
+                        hati.style.marginTop = `-40px`;
+                    }, 3900);
+                }
+            }, 200);
+        }
+    </script>
+</body>
+</html>
